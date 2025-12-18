@@ -1,0 +1,411 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>FinanceApp - Gestion de Budget</string>
+  </property>
+
+  <!-- ================= CENTRAL WIDGET ================= -->
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayoutMain">
+
+    <!-- ================= TAB WIDGET ================= -->
+    <item>
+     <widget class="QTabWidget" name="tabWidget">
+
+      <!-- ================= DASHBOARD ================= -->
+      <widget class="QWidget" name="tabDashboard">
+       <attribute name="title">
+        <string>Dashboard</string>
+       </attribute>
+       <layout class="QVBoxLayout">
+
+        <item>
+         <widget class="QLabel" name="labelDashboardTitle">
+          <property name="text">
+           <string>Vue d'ensemble</string>
+          </property>
+          <property name="font">
+           <font>
+            <pointsize>14</pointsize>
+            <bold>true</bold>
+           </font>
+          </property>
+         </widget>
+        </item>
+
+        <item>
+         <layout class="QHBoxLayout">
+
+          <item>
+           <widget class="QGroupBox" name="groupBoxSoldeTotal">
+            <property name="title">
+             <string>Solde total</string>
+            </property>
+            <layout class="QVBoxLayout">
+             <item>
+              <widget class="QLabel" name="labelSoldeTotal">
+               <property name="text">
+                <string>0.00 €</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+               <property name="font">
+                <font>
+                 <pointsize>18</pointsize>
+                 <bold>true</bold>
+                </font>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+
+          <item>
+           <widget class="QGroupBox" name="groupBoxRevenusMois">
+            <property name="title">
+             <string>Revenus du mois</string>
+            </property>
+            <layout class="QVBoxLayout">
+             <item>
+              <widget class="QLabel" name="labelRevenusMois">
+               <property name="text">
+                <string>0.00 €</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+
+          <item>
+           <widget class="QGroupBox" name="groupBoxDepensesMois">
+            <property name="title">
+             <string>Dépenses du mois</string>
+            </property>
+            <layout class="QVBoxLayout">
+             <item>
+              <widget class="QLabel" name="labelDepensesMois">
+               <property name="text">
+                <string>0.00 €</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+
+         </layout>
+        </item>
+
+        <item>
+         <widget class="QTableView" name="tableViewRecentOperations"/>
+        </item>
+
+       </layout>
+      </widget>
+
+      <!-- ================= COMPTES ================= -->
+      <widget class="QWidget" name="tabAccounts">
+       <attribute name="title">
+        <string>Comptes</string>
+       </attribute>
+       <layout class="QHBoxLayout">
+
+        <item>
+         <layout class="QVBoxLayout">
+          <item>
+           <widget class="QTableView" name="tableViewAccounts"/>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pushButtonAddAccount">
+            <property name="text">
+             <string>Ajouter un compte</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pushButtonDeleteAccount">
+            <property name="text">
+             <string>Supprimer le compte</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pushButtonTransfer">
+            <property name="text">
+             <string>Transférer</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+
+        <item>
+         <layout class="QVBoxLayout">
+          <item>
+           <widget class="QLabel" name="labelAccountName">
+            <property name="text">
+             <string>-</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="labelAccountType">
+            <property name="text">
+             <string>-</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="labelAccountBalance">
+            <property name="text">
+             <string>0.00 €</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QTableView" name="tableViewAccountOperations"/>
+          </item>
+         </layout>
+        </item>
+
+       </layout>
+      </widget>
+
+      <!-- ================= OPERATIONS ================= -->
+      <widget class="QWidget" name="tabOperations">
+       <attribute name="title">
+        <string>Opérations</string>
+       </attribute>
+       <layout class="QVBoxLayout">
+
+        <item>
+         <layout class="QHBoxLayout">
+          <item>
+           <widget class="QLineEdit" name="lineEditFilterOperations"/>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pushButtonFilterOperations">
+            <property name="text">
+             <string>Filtrer</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+
+        <item>
+         <widget class="QTableView" name="tableViewOperations"/>
+        </item>
+
+        <item>
+         <layout class="QHBoxLayout">
+          <item>
+           <widget class="QPushButton" name="pushButtonAddIncome">
+            <property name="text">
+             <string>Ajouter revenu</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pushButtonAddExpense">
+            <property name="text">
+             <string>Ajouter dépense</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pushButtonEditOperation">
+            <property name="text">
+             <string>Modifier</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pushButtonDeleteOperation">
+            <property name="text">
+             <string>Supprimer</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+
+        <item>
+         <layout class="QFormLayout">
+          <item row="0" column="0">
+           <widget class="QLabel" name="labelOperationNameLabel">
+            <property name="text">
+             <string>Nom</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QLabel" name="labelOperationName"/>
+          </item>
+
+          <item row="1" column="0">
+           <widget class="QLabel" name="labelOperationDateLabel">
+            <property name="text">
+             <string>Date</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QLabel" name="labelOperationDate"/>
+          </item>
+
+          <item row="2" column="0">
+           <widget class="QLabel" name="labelOperationAmountLabel">
+            <property name="text">
+             <string>Montant</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QLabel" name="labelOperationAmount"/>
+          </item>
+
+          <item row="3" column="0">
+           <widget class="QLabel" name="labelOperationTypeLabel">
+            <property name="text">
+             <string>Type</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="1">
+           <widget class="QLabel" name="labelOperationType"/>
+          </item>
+
+          <item row="4" column="0">
+           <widget class="QLabel" name="labelOperationCategoryLabel">
+            <property name="text">
+             <string>Catégorie</string>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="1">
+           <widget class="QLabel" name="labelOperationCategory"/>
+          </item>
+         </layout>
+        </item>
+
+       </layout>
+      </widget>
+
+      <!-- ================= CATEGORIES ================= -->
+      <widget class="QWidget" name="tabCategories">
+       <attribute name="title">
+        <string>Catégories</string>
+       </attribute>
+       <layout class="QVBoxLayout">
+        <item>
+         <widget class="QTreeView" name="treeViewCategories"/>
+        </item>
+        <item>
+         <layout class="QHBoxLayout">
+          <item>
+           <widget class="QPushButton" name="pushButtonAddCategory">
+            <property name="text">
+             <string>Ajouter catégorie</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pushButtonAddSubCategory">
+            <property name="text">
+             <string>Ajouter sous-catégorie</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pushButtonDeleteCategory">
+            <property name="text">
+             <string>Supprimer</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+
+      <!-- ================= BUDGETS ================= -->
+      <widget class="QWidget" name="tabBudgets">
+       <attribute name="title">
+        <string>Budgets</string>
+       </attribute>
+       <layout class="QVBoxLayout">
+        <item>
+         <widget class="QTableView" name="tableViewBudgets"/>
+        </item>
+        <item>
+         <layout class="QHBoxLayout">
+          <item>
+           <widget class="QDoubleSpinBox" name="doubleSpinBoxBudgetAmount"/>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pushButtonSetBudget">
+            <property name="text">
+             <string>Définir budget</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+
+     </widget>
+    </item>
+
+   </layout>
+  </widget>
+
+  <!-- ================= MENUBAR ================= -->
+  <widget class="QMenuBar" name="menubar">
+   <widget class="QMenu" name="menuFichier">
+    <property name="title">
+     <string>Fichier</string>
+    </property>
+    <addaction name="actionExporter"/>
+    <addaction name="actionQuitter"/>
+   </widget>
+   <addaction name="menuFichier"/>
+  </widget>
+
+  <action name="actionExporter">
+   <property name="text">
+    <string>Exporter</string>
+   </property>
+  </action>
+
+  <action name="actionQuitter">
+   <property name="text">
+    <string>Quitter</string>
+   </property>
+  </action>
+
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
